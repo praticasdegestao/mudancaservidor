@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo: Motivação no Serviço Público</title>
+<style>
+  :root {
+    --color-text-primary: #1a1a2e;
+    --color-text-secondary: #4a5568;
+    --color-text-tertiary: #718096;
+    --color-text-link: #2b6cb0;
+    --color-bg-page: #f7fafc;
+    --color-bg-surface: #ffffff;
+    --color-bg-subtle: #edf2f7;
+    --color-border-default: #e2e8f0;
+    --color-border-subtle: #f1f5f9;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--color-bg-page);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+  .resumo-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    color: #fff;
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 36px; font-weight: 700; }
+  .hero p { margin: 0; opacity: 0.95; font-size: 16px; }
+  .hero .emoji { font-size: 56px; display: block; margin-bottom: 12px; }
+
+  .video-card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    border-left: 6px solid var(--accent);
+  }
+  .video-card h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .video-card .subtitle {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 16px;
+  }
+  .video-card .subtitle a { color: var(--color-text-link); text-decoration: none; font-weight: 600; }
+  .video-card .subtitle a:hover { text-decoration: underline; }
+
+  .icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 22px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--pill-bg, #edf2f7);
+    color: var(--pill-fg, #2d3748);
+    border: 1px solid var(--pill-border, transparent);
+  }
+  .pill.blue { background: #ebf5ff; color: #1e40af; border-color: #bfdbfe; }
+  .pill.purple { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+  .pill.amber { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .pill.green { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .pill.teal { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
+  .pill.coral { background: #ffe4e1; color: #9f1239; border-color: #fecdd3; }
+  .pill.gray { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+  .pill.red { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+  .highlight-box {
+    background: var(--color-bg-subtle);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    background: var(--mini-bg, #f8fafc);
+    border: 1px solid var(--mini-border, #e2e8f0);
+  }
+  .mini-card strong { display: block; margin-bottom: 4px; font-size: 15px; color: var(--mini-fg, #1a202c); }
+  .mini-card.blue   { --mini-bg:#ebf5ff; --mini-border:#bfdbfe; --mini-fg:#1e40af; }
+  .mini-card.purple { --mini-bg:#f3e8ff; --mini-border:#d8b4fe; --mini-fg:#6b21a8; }
+  .mini-card.amber  { --mini-bg:#fef3c7; --mini-border:#fde68a; --mini-fg:#92400e; }
+  .mini-card.green  { --mini-bg:#dcfce7; --mini-border:#bbf7d0; --mini-fg:#166534; }
+  .mini-card.teal   { --mini-bg:#ccfbf1; --mini-border:#99f6e4; --mini-fg:#115e59; }
+  .mini-card.coral  { --mini-bg:#ffe4e1; --mini-border:#fecdd3; --mini-fg:#9f1239; }
+  .mini-card.gray   { --mini-bg:#f1f5f9; --mini-border:#cbd5e1; --mini-fg:#334155; }
+  .mini-card.red    { --mini-bg:#fee2e2; --mini-border:#fecaca; --mini-fg:#991b1b; }
+
+  /* Card accents */
+  .card-blue   { --accent:#2563eb; }
+  .card-coral  { --accent:#e11d48; }
+  .card-purple { --accent:#7c3aed; }
+  .card-teal   { --accent:#0d9488; }
+  .card-red    { --accent:#dc2626; }
+
+  .badge-blue   { --badge-bg:#dbeafe; --badge-fg:#1e40af; }
+  .badge-coral  { --badge-bg:#ffe4e6; --badge-fg:#9f1239; }
+  .badge-purple { --badge-bg:#ede9fe; --badge-fg:#6b21a8; }
+  .badge-teal   { --badge-bg:#ccfbf1; --badge-fg:#115e59; }
+  .badge-red    { --badge-bg:#fee2e2; --badge-fg:#991b1b; }
+
+  .synthesis {
+    background: linear-gradient(135deg, #14b8a6, #22c55e);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .synthesis h2 { margin: 0 0 16px; font-size: 26px; }
+  .synthesis ul { margin: 0; padding-left: 22px; }
+  .synthesis li { margin-bottom: 10px; }
+
+  .footer-note {
+    text-align: center;
+    color: var(--color-text-tertiary);
+    font-size: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  @media print {
+    body { background: #fff; }
+    .video-card, .hero, .synthesis { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="resumo-container">
+
+  <div class="hero">
+    <span class="emoji">🌟</span>
+    <h1>Motivação no Serviço Público</h1>
+    <p>Uma síntese ilustrada com base nos ensinamentos da Prof.ª Cecília Bergamini</p>
+  </div>
+
+  <!-- VÍDEO 1 -->
+  <div class="video-card card-blue">
+    <h2><span class="icon-badge badge-blue">💡</span> 1. Motivação — o que realmente motiva?</h2>
+    <div class="subtitle">
+      <a href="https://www.youtube.com/watch?v=xit_DL-MDVQ" target="_blank">▶ Assistir vídeo</a>
+    </div>
+    <p><strong>A motivação vem de dentro.</strong> Ela nasce das necessidades pessoais internas e só se realiza quando encontra o <em>fator de satisfação</em> adequado. O que vem de fora não motiva — <strong>condiciona</strong>.</p>
+    <div class="pill-list">
+      <span class="pill blue">🧭 Motivação = necessidade + satisfação</span>
+      <span class="pill purple">🎯 Perfil individual importa</span>
+      <span class="pill amber">⚠️ Recompensa externa vicia</span>
+    </div>
+    <div class="highlight-box">
+      💬 "Nada que está fora da pessoa motiva, condiciona. Só você está motivado a partir daquilo que está dentro das suas necessidades." — Cecília Bergamini
+    </div>
+    <p style="margin-top:12px;"><strong>Aplicação ao servidor:</strong> concursos que avaliam só conhecimento técnico e ignoram competências comportamentais alocam pessoas em funções incompatíveis, gerando frustração — e frustração produz agressividade, doenças psicossomáticas e mau atendimento ao público.</p>
+  </div>
+
+  <!-- VÍDEO 2 -->
+  <div class="video-card card-coral">
+    <h2><span class="icon-badge badge-coral">🥀</span> 2. Sobre a Desmotivação</h2>
+    <div class="subtitle">
+      <a href="https://www.youtube.com/watch?v=ZC8KUeKRj18" target="_blank">▶ Assistir vídeo</a>
+    </div>
+    <p>A desmotivação não surge sozinha. Ela nasce de <strong>expectativas frustradas, falta de escuta, ausência de propósito, controle excessivo</strong> e dependência exclusiva de recompensas externas.</p>
+    <div class="grid-2">
+      <div class="mini-card coral">
+        <strong>🚨 Causas</strong>
+        Frustração, chefia incompetente, rotina sem desafios, estatuto rígido, ausência de propósito.
+      </div>
+      <div class="mini-card amber">
+        <strong>🔍 Sinais</strong>
+        "E daí?" como resposta, reclamações coletivas, buscar felicidade só fora do trabalho, apatia.
+      </div>
+      <div class="mini-card green">
+        <strong>💊 Combate</strong>
+        Diagnosticar necessidades, oferecer autonomia, espaço para aprender, dar sentido às tarefas.
+      </div>
+      <div class="mini-card teal">
+        <strong>🛡️ Autodefesa</strong>
+        Buscar organizações que atendam necessidades internas — motivação também é responsabilidade individual.
+      </div>
+    </div>
+    <div class="highlight-box">
+      💬 "O condicionamento é basicamente o primeiro passo para a desmotivação."
+    </div>
+  </div>
+
+  <!-- VÍDEO 3 -->
+  <div class="video-card card-purple">
+    <h2><span class="icon-badge badge-purple">👥</span> 3. Liderança e Motivação</h2>
+    <div class="subtitle">
+      <a href="https://www.youtube.com/watch?v=TWkRXLxws9c" target="_blank">▶ Assistir vídeo</a>
+    </div>
+    <p><strong>Paradoxo do líder:</strong> ele não motiva ninguém — mas tem enorme poder para <em>desmotivar</em>. O bom líder <strong>detecta</strong> o que cada servidor quer e oferece o fator de satisfação correspondente.</p>
+    <div class="grid-2">
+      <div class="mini-card gray">
+        <strong>❌ Liderança Transacional</strong>
+        Baseada em troca: cargo, salário, recompensa. Condiciona, mas não motiva. Frágil quando os incentivos acabam.
+      </div>
+      <div class="mini-card purple">
+        <strong>✨ Liderança Transformacional</strong>
+        Modifica e eleva o seguidor. Dá sentido ao trabalho, ouve, aprende com a equipe e realoca quando necessário.
+      </div>
+    </div>
+    <div class="pill-list">
+      <span class="pill purple">👂 Sensibilidade interpessoal</span>
+      <span class="pill blue">🪞 Autoconhecimento</span>
+      <span class="pill teal">🧠 Comportamento humano</span>
+      <span class="pill green">🎓 Aprender com o seguidor</span>
+    </div>
+    <div class="highlight-box">
+      💬 "O líder precisa mostrar como aquela atividade rotineira reverbera — como o arquivamento de um documento chega até a criança bem educada na escola."
+    </div>
+  </div>
+
+  <!-- VÍDEO 4 -->
+  <div class="video-card card-teal">
+    <h2><span class="icon-badge badge-teal">🌐</span> 4. Motivação em um Mundo Complexo</h2>
+    <div class="subtitle">
+      <a href="https://www.youtube.com/watch?v=-Klcwln5N_s" target="_blank">▶ Assistir vídeo</a>
+    </div>
+    <p><em>Este vídeo não disponibiliza transcrição pública para análise detalhada.</em> Contudo, dentro da linha da Série Conversações da Egesp, o tema dialoga diretamente com os demais:</p>
+    <div class="pill-list">
+      <span class="pill teal">🔄 Mudanças aceleradas</span>
+      <span class="pill blue">📚 Aprendizagem contínua</span>
+      <span class="pill purple">🧭 Propósito como bússola</span>
+      <span class="pill green">🤝 Redes de apoio</span>
+    </div>
+    <div class="highlight-box">
+      🌱 Em um cenário de complexidade crescente, a motivação intrínseca — ancorada em propósito, autoconhecimento e ajuste pessoa-função — permanece como âncora mais estável do que qualquer recompensa externa.
+    </div>
+  </div>
+
+  <!-- VÍDEO 5 -->
+  <div class="video-card card-red">
+    <h2><span class="icon-badge badge-red">🏥</span> 5. Impacto da Desmotivação na Saúde do Servidor</h2>
+    <div class="subtitle">
+      <a href="https://www.youtube.com/watch?v=i6QAwvgPagw" target="_blank">▶ Assistir vídeo</a>
+    </div>
+    <p>A desmotivação <strong>adoece</strong> — mental e fisicamente. Rotinas sem criatividade, tarefas totalmente determinadas por outros e desajustamento entre pessoa e função geram um "enrijecimento" que ataca a autoestima e se manifesta no corpo.</p>
+    <div class="grid-2">
+      <div class="mini-card red">
+        <strong>🩺 Sintomas Físicos</strong>
+        Doenças psicossomáticas, problemas gástricos, males físicos crônicos.
+      </div>
+      <div class="mini-card amber">
+        <strong>🧠 Sintomas Mentais</strong>
+        Queda de autoestima, desajustamento, enrijecimento emocional, perda de criatividade.
+      </div>
+      <div class="mini-card green">
+        <strong>🌿 Solução Individual</strong>
+        Autoconhecimento, organizar a vida em torno do que gosta, buscar tratamento quando necessário.
+      </div>
+      <div class="mini-card blue">
+        <strong>🏛️ Solução Organizacional</strong>
+        Processos pensados para pessoas, evitar promoções inadequadas (Princípio de Peter), abrir espaço para criar.
+      </div>
+    </div>
+    <div class="highlight-box">
+      💬 "Um número impressionante de funcionários públicos está doente — e são doenças psicossomáticas. As pessoas morrem um pouco todos os dias no trabalho."
+    </div>
+  </div>
+
+  <!-- SÍNTESE FINAL -->
+  <div class="synthesis">
+    <h2>🎯 Síntese Motivacional para o Servidor Público</h2>
+    <ul>
+      <li><strong>🌱 Motivação é interna:</strong> descubra suas necessidades reais e busque funções que as satisfaçam.</li>
+      <li><strong>🎨 Propósito acima da rotina:</strong> conecte cada tarefa ao impacto social que ela produz — cada documento é uma escola funcionando, uma criança atendida, um cidadão respeitado.</li>
+      <li><strong>🚀 Autonomia e criatividade:</strong> mesmo dentro do estatuto, encontre espaços para criar, aprender e desafiar-se.</li>
+      <li><strong>👑 Liderança que transforma:</strong> se você lidera, ouça, aprenda e ofereça sentido — não apenas recompensa.</li>
+      <li><strong>💚 Cuide de si:</strong> a saúde mental e física do servidor é responsabilidade coletiva. Reconheça sinais e busque ajuda.</li>
+      <li><strong>🛡️ Defenda sua motivação:</strong> ela é sua e ninguém pode dá-la nem tirá-la — mas todos podem influenciá-la.</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    📺 Série Conversações · EGESP · com Prof.ª Cecília Bergamini<br>
+    Resumo elaborado a partir da análise dos cinco vídeos indicados
+  </div>
+
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
